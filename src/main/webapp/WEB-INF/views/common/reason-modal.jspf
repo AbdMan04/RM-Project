@@ -1,0 +1,26 @@
+<%-- Shared dialog for actions that need a reason (reject, cancel). Opened by buttons with
+     data-bs-toggle="modal" data-bs-target="#reasonModal" data-action data-id data-title data-label data-submit --%>
+<div class="modal fade" id="reasonModal" tabindex="-1" aria-labelledby="reasonModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form method="post" action="">
+                <t:csrf/>
+                <input type="hidden" name="id" value="">
+                <input type="hidden" name="returnTo" value="${fn:escapeXml(empty returnTo ? '' : returnTo)}">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="reasonModalTitle">Give a reason</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <label class="form-label" for="reasonText" data-reason-label>Reason</label>
+                    <textarea class="form-control" id="reasonText" name="reason" rows="3" maxlength="500" required></textarea>
+                    <div class="form-text">The person who made the reservation will see this text.</div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Keep it</button>
+                    <button type="submit" class="btn btn-danger">Confirm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

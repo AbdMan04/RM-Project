@@ -1,0 +1,22 @@
+# build output
+target/
+
+# private Tomcat instance created by run.ps1
+.tomcat/
+
+# IDE files
+.idea/
+*.iml
+nbproject/private/
+nb-configuration.xml
+nbactions.xml
+.vscode/*
+!.vscode/extensions.json
+.classpath
+.project
+.settings/
+.factorypath
+
+# OS
+Thumbs.db
+.DS_Store
